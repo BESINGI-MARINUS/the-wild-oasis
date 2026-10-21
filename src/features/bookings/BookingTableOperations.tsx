@@ -6,12 +6,12 @@ function BookingTableOperations() {
   return (
     <TableOperations>
       <Filter
-        filterField="status"
+        filterBy="status"
         options={[
-          { value: "all", label: "All" },
-          { value: "checked-out", label: "Checked out" },
-          { value: "checked-in", label: "Checked in" },
-          { value: "unconfirmed", label: "Unconfirmed" },
+          { filter: "all", label: "All" },
+          { filter: "checked-out", label: "Checked out" },
+          { filter: "checked-in", label: "Checked in" },
+          { filter: "unconfirmed", label: "Unconfirmed" },
         ]}
       />
 

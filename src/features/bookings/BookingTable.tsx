@@ -5,6 +5,7 @@ import type { BookingType } from "../../utils/types";
 import { useBookings } from "./useBookings";
 import Spinner from "../../ui/Spinner";
 import Empty from "../../ui/Empty";
+import Pagination from "../../ui/Pagination";
 
 function BookingTable() {
   const { bookings, isLoading } = useBookings();
@@ -30,6 +31,9 @@ function BookingTable() {
             <BookingRow key={booking.id} booking={booking as BookingType} />
           )}
         />
+        <Table.Footer>
+          <Pagination totalItems={15} />
+        </Table.Footer>
       </Table>
     </Menus>
   );

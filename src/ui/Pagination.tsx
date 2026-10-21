@@ -1,3 +1,5 @@
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
+import { useSearchParams } from "react-router-dom";
 import styled from "styled-components";
 
 const StyledPagination = styled.div`
@@ -55,3 +57,55 @@ const PaginationButton = styled.button`
     color: var(--color-brand-50);
   }
 `;
+function Pagination({ totalItems }: { totalItems: number }) {
+  const RESULTS_PER_PAGE = 10;
+  const [searchParams, setSearchParams] = useSearchParams();
+  const currentPage = Number(searchParams.get("page")) || 1;
+  const numberOfPages = Math.ceil(totalItems / RESULTS_PER_PAGE);
+
+  function handlePrevClick() {
+    const prev = currentPage === 1 ? 1 : currentPage - 1;
+
+    searchParams.set("page", String(prev));
+    setSearchParams(searchParams);
+  }
+
+  function handleNextClick() {
+    const next = numberOfPages === currentPage ? currentPage : currentPage + 1;
+
+    searchParams.set("page", String(next));
+    setSearchParams(searchParams);
+  }
+
+  return (
+    <StyledPagination>
+      <p>
+        Items <span>{(currentPage - 1) * RESULTS_PER_PAGE + 1}</span> to{" "}
+        <span>
+          {currentPage === numberOfPages
+            ? totalItems
+            : currentPage * RESULTS_PER_PAGE}
+        </span>{" "}
+        of <span>{totalItems}</span> results
+      </p>
+      <Buttons>
+        <PaginationButton
+          onClick={handlePrevClick}
+          disabled={currentPage === 1}
+        >
+          <ChevronLeftIcon />
+          <span>Prev</span>
+        </PaginationButton>
+        <PaginationButton
+          onClick={handleNextClick}
+          disabled={currentPage === numberOfPages}
+        >
+          <span>Next</span>
+          <ChevronRightIcon />
+        </PaginationButton>
+      </Buttons>
+    </StyledPagination>
+  );
+}
+
+export default Pagination;

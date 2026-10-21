@@ -1,11 +1,24 @@
 import { getToday } from "../utils/helpers";
 import supabase from "./supabase";
 
-export async function getBookings() {
-  const { data, error } = await supabase
-    .from("bookings")
-    .select("*, cabins(*), guests(*)");
+export type SortByType = { field: string; order: "asc" | "desc" };
 
+type getBookingsParams = {
+  filter?: { field: string; status: string } | null;
+  sortBy?: SortByType | null;
+};
+
+export async function getBookings({ filter, sortBy }: getBookingsParams = {}) {
+  let query = supabase.from("bookings").select("*, cabins(*), guests(*)");
+
+  // 1. If a filter is provided, apply it to the query
+  if (filter) query = query.eq(filter.field, filter.status);
+
+  // 2. If a sortBy is provided, apply it to the query
+  if (sortBy)
+    query = query.order(sortBy.field, { ascending: sortBy.order === "asc" });
+
+  const { data, error } = await query;
   if (error) {
     console.error(error);
     throw new Error("Bookings could not get loaded");

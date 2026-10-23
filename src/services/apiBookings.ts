@@ -1,3 +1,4 @@
+import { RESULTS_PER_PAGE } from "../utils/constants";
 import { getToday } from "../utils/helpers";
 import supabase from "./supabase";
 
@@ -6,10 +7,17 @@ export type SortByType = { field: string; order: "asc" | "desc" };
 type getBookingsParams = {
   filter?: { field: string; status: string } | null;
   sortBy?: SortByType | null;
+  page?: number;
 };
 
-export async function getBookings({ filter, sortBy }: getBookingsParams = {}) {
-  let query = supabase.from("bookings").select("*, cabins(*), guests(*)");
+export async function getBookings({
+  filter,
+  sortBy,
+  page,
+}: getBookingsParams = {}) {
+  let query = supabase
+    .from("bookings")
+    .select("*, cabins(*), guests(*)", { count: "exact" });
 
   // 1. If a filter is provided, apply it to the query
   if (filter) query = query.eq(filter.field, filter.status);
@@ -18,13 +26,20 @@ export async function getBookings({ filter, sortBy }: getBookingsParams = {}) {
   if (sortBy)
     query = query.order(sortBy.field, { ascending: sortBy.order === "asc" });
 
-  const { data, error } = await query;
+  // 3. If a page is provided, apply it to the query
+  if (page) {
+    const from = (page - 1) * RESULTS_PER_PAGE;
+    const to = from + RESULTS_PER_PAGE - 1;
+    query = query.range(from, to);
+  }
+
+  const { data, error, count } = await query;
   if (error) {
     console.error(error);
     throw new Error("Bookings could not get loaded");
   }
 
-  return data;
+  return { data, count };
 }
 
 export async function getBooking(id: string) {

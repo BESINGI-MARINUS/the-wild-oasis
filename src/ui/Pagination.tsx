@@ -1,6 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
 import { useSearchParams } from "react-router-dom";
 import styled from "styled-components";
+import { RESULTS_PER_PAGE } from "../utils/constants";
 
 const StyledPagination = styled.div`
   width: 100%;
@@ -58,7 +59,6 @@ const PaginationButton = styled.button`
   }
 `;
 function Pagination({ totalItems }: { totalItems: number }) {
-  const RESULTS_PER_PAGE = 10;
   const [searchParams, setSearchParams] = useSearchParams();
   const currentPage = Number(searchParams.get("page")) || 1;
   const numberOfPages = Math.ceil(totalItems / RESULTS_PER_PAGE);
@@ -77,9 +77,10 @@ function Pagination({ totalItems }: { totalItems: number }) {
     setSearchParams(searchParams);
   }
 
+  if (numberOfPages <= 1) return null;
   return (
     <StyledPagination>
-      <p>
+      <P>
         Items <span>{(currentPage - 1) * RESULTS_PER_PAGE + 1}</span> to{" "}
         <span>
           {currentPage === numberOfPages
@@ -87,7 +88,7 @@ function Pagination({ totalItems }: { totalItems: number }) {
             : currentPage * RESULTS_PER_PAGE}
         </span>{" "}
         of <span>{totalItems}</span> results
-      </p>
+      </P>
       <Buttons>
         <PaginationButton
           onClick={handlePrevClick}

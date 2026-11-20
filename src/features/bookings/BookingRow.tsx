@@ -8,6 +8,9 @@ import { formatCurrency } from "../../utils/helpers";
 import { formatDistanceFromNow } from "../../utils/helpers";
 import type { BookingStatus, BookingType } from "../../utils/types";
 import type { TagType } from "../../ui/Tag";
+import Menus from "../../ui/Menus";
+import { EyeIcon } from "@heroicons/react/16/solid";
+import { useNavigate } from "react-router-dom";
 
 const Cabin = styled.div`
   font-size: 1.6rem;
@@ -37,8 +40,9 @@ const Amount = styled.div`
 `;
 
 function BookingRow({ booking }: { booking: BookingType }) {
+  const nagivate = useNavigate();
   const {
-    // id: bookingId,
+    id: bookingId,
     // created_at,
     startDate,
     endDate,
@@ -81,6 +85,19 @@ function BookingRow({ booking }: { booking: BookingType }) {
       <Tag type={statusToTagName[status]}>{status.replace("-", " ")}</Tag>
 
       <Amount>{formatCurrency(totalPrice)}</Amount>
+
+      <Menus.Menu>
+        <Menus.Toggle id={bookingId} />
+        <Menus.List id={bookingId}>
+          <Menus.Button
+            icon={<EyeIcon />}
+            onClick={() => nagivate(`/bookings/${bookingId}`)}
+          >
+            {" "}
+            Details
+          </Menus.Button>
+        </Menus.List>
+      </Menus.Menu>
     </Table.Row>
   );
 }

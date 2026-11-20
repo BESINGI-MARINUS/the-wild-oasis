@@ -91,7 +91,7 @@ function Menus({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Toggle({ id }: { id: string }) {
+function Toggle({ id }: { id: string | number }) {
   const context = useContext(MenusContext);
   if (!context) throw new Error("Menus.Toggle must be used within Menus");
 
@@ -104,7 +104,7 @@ function Toggle({ id }: { id: string }) {
       y: rect.y + rect.height + 8,
     });
 
-    if (openId === "" || id !== openId) open(id);
+    if (openId === "" || id !== openId) open(id as string);
     else close();
   }
 
@@ -115,7 +115,13 @@ function Toggle({ id }: { id: string }) {
   );
 }
 
-function List({ id, children }: { id: string; children: React.ReactNode }) {
+function List({
+  id,
+  children,
+}: {
+  id: string | number;
+  children: React.ReactNode;
+}) {
   const context = useContext(MenusContext);
 
   if (!context) throw new Error("Menus.List must be used within Menus");

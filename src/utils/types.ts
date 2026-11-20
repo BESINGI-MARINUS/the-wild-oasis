@@ -30,6 +30,7 @@ export interface GuestType {
   fullName: string;
   created_at?: string;
   nationalID: string;
+  country: string;
   countryFlag?: string;
   nationality: string;
 }
@@ -46,7 +47,7 @@ export interface BookingType {
   totalPrice: number;
   status: BookingStatus;
   hasBreakfast: boolean;
-  hasPaid: boolean;
+  isPaid: boolean;
   observations: string | null;
   guests: GuestType;
   cabins: CabinType;

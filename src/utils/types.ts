@@ -47,7 +47,7 @@ export interface BookingType {
   totalPrice: number;
   status: BookingStatus;
   hasBreakfast: boolean;
-  isPaid: boolean;
+  hasPaid: boolean;
   observations: string | null;
   guests: GuestType;
   cabins: CabinType;

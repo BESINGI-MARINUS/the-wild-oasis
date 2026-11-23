@@ -12,6 +12,7 @@ import { useMoveBack } from "../../hooks/useMoveBack";
 import type { BookingStatus } from "../../utils/types";
 import { useBooking } from "./useBooking";
 import Spinner from "../../ui/Spinner";
+import { useNavigate } from "react-router-dom";
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -20,13 +21,13 @@ const HeadingGroup = styled.div`
 `;
 
 function BookingDetail() {
-  const { booking, isError, isLoading } = useBooking();
-
-  const status: BookingStatus = "checked-in";
+  const { booking, isLoading } = useBooking();
 
   const moveBack = useMoveBack();
+  const nagivate = useNavigate();
 
   if (isLoading) return <Spinner />;
+  const status: BookingStatus = booking.status || "checked-in";
 
   const statusToTagName: Record<BookingStatus, TagType> = {
     pending: "blue",
@@ -48,9 +49,18 @@ function BookingDetail() {
       <BookingDataBox booking={booking} />
 
       <ButtonGroup>
-        <Button variation="secondary" onClick={moveBack}>
+        <Button size="medium" variation="secondary" onClick={moveBack}>
           Back
         </Button>
+        {status === "unconfirmed" && (
+          <Button
+            size="medium"
+            variation="primary"
+            onClick={() => nagivate(`/checkin/${booking.id}`)}
+          >
+            Check in
+          </Button>
+        )}
       </ButtonGroup>
     </>
   );

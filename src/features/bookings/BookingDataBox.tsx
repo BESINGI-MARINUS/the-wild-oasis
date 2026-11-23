@@ -70,7 +70,7 @@ const Guest = styled.div`
   }
 `;
 
-const Price = styled.div`
+const Price = styled.div<{ isPaid: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -116,7 +116,7 @@ function BookingDataBox({ booking }: { booking: BookingType }) {
     totalPrice,
     hasBreakfast,
     observations,
-    isPaid,
+    hasPaid,
     guests: { fullName: guestName, email, country, countryFlag, nationalID },
     cabins: { name: cabinName },
   } = booking;
@@ -165,7 +165,7 @@ function BookingDataBox({ booking }: { booking: BookingType }) {
           {hasBreakfast ? "Yes" : "No"}
         </DataItem>
 
-        <Price isPaid={isPaid}>
+        <Price isPaid={hasPaid}>
           <DataItem icon={<CurrencyDollarIcon />} label={`Total price`}>
             {formatCurrency(totalPrice)}
 
@@ -175,12 +175,17 @@ function BookingDataBox({ booking }: { booking: BookingType }) {
               )} breakfast)`}
           </DataItem>
 
-          <p>{isPaid ? "Paid" : "Will pay at property"}</p>
+          <p>{hasPaid ? "Paid" : "Will pay at property"}</p>
         </Price>
       </Section>
 
       <Footer>
-        <p>Booked {format(new Date(created_at), "EEE, MMM dd yyyy, p")}</p>
+        <p>
+          Booked{" "}
+          {created_at
+            ? format(new Date(created_at), "EEE, MMM dd yyyy, p")
+            : "date unavailable"}
+        </p>
       </Footer>
     </StyledBookingDataBox>
   );

@@ -11,8 +11,9 @@ export function useBooking() {
     error,
     isLoading,
   } = useQuery({
-    queryKey: ["Booking"],
+    queryKey: ["Booking", bookingId],
     queryFn: () => getBooking(bookingId as string),
+    retry: false,
   });
 
   return { booking, isError, error, isLoading };

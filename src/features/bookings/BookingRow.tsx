@@ -9,7 +9,7 @@ import { formatDistanceFromNow } from "../../utils/helpers";
 import type { BookingStatus, BookingType } from "../../utils/types";
 import type { TagType } from "../../ui/Tag";
 import Menus from "../../ui/Menus";
-import { EyeIcon } from "@heroicons/react/16/solid";
+import { ArrowDownOnSquareIcon, EyeIcon } from "@heroicons/react/16/solid";
 import { useNavigate } from "react-router-dom";
 
 const Cabin = styled.div`
@@ -93,9 +93,16 @@ function BookingRow({ booking }: { booking: BookingType }) {
             icon={<EyeIcon />}
             onClick={() => nagivate(`/bookings/${bookingId}`)}
           >
-            {" "}
             Details
           </Menus.Button>
+          {status === "unconfirmed" && (
+            <Menus.Button
+              icon={<ArrowDownOnSquareIcon />}
+              onClick={() => nagivate(`/checkin/${bookingId}`)}
+            >
+              Check in
+            </Menus.Button>
+          )}
         </Menus.List>
       </Menus.Menu>
     </Table.Row>

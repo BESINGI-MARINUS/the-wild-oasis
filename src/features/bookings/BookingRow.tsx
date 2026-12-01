@@ -9,8 +9,17 @@ import { formatDistanceFromNow } from "../../utils/helpers";
 import type { BookingStatus, BookingType } from "../../utils/types";
 import type { TagType } from "../../ui/Tag";
 import Menus from "../../ui/Menus";
-import { ArrowDownOnSquareIcon, EyeIcon } from "@heroicons/react/16/solid";
+import {
+  ArrowDownOnSquareIcon,
+  ArrowUpOnSquareIcon,
+  EyeIcon,
+  TrashIcon,
+} from "@heroicons/react/16/solid";
 import { useNavigate } from "react-router-dom";
+import { useCheckout } from "../check-in-out/useCheckout";
+import Modal from "../../ui/Modal";
+import ConfirmDelete from "../../ui/ConfirmDelete";
+import { useDeleteBooking } from "./useDeleteBooking";
 
 const Cabin = styled.div`
   font-size: 1.6rem;
@@ -41,6 +50,8 @@ const Amount = styled.div`
 
 function BookingRow({ booking }: { booking: BookingType }) {
   const nagivate = useNavigate();
+  const { checkout, isCheckingOut } = useCheckout();
+  const { deleteBooking, isDeletingBooking } = useDeleteBooking();
   const {
     id: bookingId,
     // created_at,
@@ -86,25 +97,46 @@ function BookingRow({ booking }: { booking: BookingType }) {
 
       <Amount>{formatCurrency(totalPrice)}</Amount>
 
-      <Menus.Menu>
-        <Menus.Toggle id={bookingId} />
-        <Menus.List id={bookingId}>
-          <Menus.Button
-            icon={<EyeIcon />}
-            onClick={() => nagivate(`/bookings/${bookingId}`)}
-          >
-            Details
-          </Menus.Button>
-          {status === "unconfirmed" && (
+      <Modal>
+        <Menus.Menu>
+          <Menus.Toggle id={bookingId} />
+          <Menus.List id={bookingId}>
             <Menus.Button
-              icon={<ArrowDownOnSquareIcon />}
-              onClick={() => nagivate(`/checkin/${bookingId}`)}
+              icon={<EyeIcon />}
+              onClick={() => nagivate(`/bookings/${bookingId}`)}
             >
-              Check in
+              Details
             </Menus.Button>
-          )}
-        </Menus.List>
-      </Menus.Menu>
+            {status === "unconfirmed" && (
+              <Menus.Button
+                icon={<ArrowDownOnSquareIcon />}
+                onClick={() => nagivate(`/checkin/${bookingId}`)}
+              >
+                Check in
+              </Menus.Button>
+            )}
+            {status === "checked-in" && (
+              <Menus.Button
+                icon={<ArrowUpOnSquareIcon />}
+                onClick={() => checkout(bookingId)}
+                disabled={isCheckingOut}
+              >
+                Check out
+              </Menus.Button>
+            )}
+            <Modal.Open opens="delete">
+              <Menus.Button icon={<TrashIcon />}>Delete</Menus.Button>
+            </Modal.Open>
+          </Menus.List>
+          <Modal.Window name="delete">
+            <ConfirmDelete
+              onConfirm={() => deleteBooking(bookingId)}
+              resourceName="booking"
+              disabled={isDeletingBooking}
+            />
+          </Modal.Window>
+        </Menus.Menu>
+      </Modal>
     </Table.Row>
   );
 }

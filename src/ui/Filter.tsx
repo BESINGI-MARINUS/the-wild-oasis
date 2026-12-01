@@ -51,6 +51,7 @@ function Filter({
   const currentFilter = searchParams.get(filterBy) || options.at(0)?.filter;
 
   function handleFilterClick(filter: string) {
+    if (searchParams.get("page")) searchParams.set("page", "1");
     searchParams.set(filterBy, filter);
     setSearchParams(searchParams);
   }

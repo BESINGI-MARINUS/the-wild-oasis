@@ -18,6 +18,14 @@ The app uses a feature-oriented structure. Route-level pages compose feature com
 
 The app uses TanStack Query for fetching, caching, and mutation flows, and toast notifications for operation feedback.
 
+### Authentication and access control
+
+- Sign in with an email and password using Supabase Auth
+- Load the current Supabase user to determine whether a session is authenticated
+- Protect the application routes: unauthenticated visitors are redirected to `/login`, and a loading indicator is shown while the user is checked
+
+The route guard currently checks whether a user is authenticated; it does not implement role-based permissions. Client-side route protection is not a substitute for backend authorization. Configure Supabase Row Level Security (RLS) policies to control access to database rows and storage objects.
+
 ## Tech Stack
 
 - React 19
@@ -38,7 +46,7 @@ src/
 ├── App.tsx
 ├── main.tsx
 ├── features/
-│   ├── authentication/
+│   ├── authentication/     # Login form and user/session hooks
 │   ├── bookings/
 │   ├── cabins/
 │   ├── check-in-out/
@@ -50,8 +58,10 @@ src/
 │   ├── apiBookings.ts
 │   ├── apiCabins.ts
 │   ├── apiSettings.ts
+│   ├── apiAuth.ts
 │   └── supabase.ts
 ├── ui/
+│   ├── ProtectedRoute.tsx
 │   └── ...                 # Shared components and primitives
 ├── hooks/                  # Shared React hooks
 ├── utils/
@@ -65,7 +75,7 @@ src/
 
 ## Data and Backend Integration
 
-The app uses Supabase for persistence and image storage. The client is initialized in `src/services/supabase.ts` and the project expects these environment variables:
+The app uses Supabase for authentication, persistence, and image storage. The client is initialized in `src/services/supabase.ts` and the project expects these environment variables:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
@@ -76,6 +86,7 @@ The service modules access these Supabase resources:
 
 - `cabins`, `bookings`, `guests`, and `settings` tables
 - `cabin-images` storage bucket for cabin photos
+- Supabase Auth for sign-in and current-user lookup
 
 ## Setup Instructions
 
@@ -122,7 +133,7 @@ For example, the bookings screen is routed from `App.tsx` to `pages/Bookings.tsx
 
 ## Current Status
 
-The project is under active development. Routes and feature folders are present for dashboard, bookings, cabins, check-in/check-out, settings, account, users, and login. Check the relevant page, feature, and service code to understand the current behavior before extending a workflow.
+The project is under active development. The dashboard, bookings, cabins, check-in/check-out, settings, account, and users routes are nested under the authenticated application layout; login is available outside that protected route group. Check the relevant page, feature, and service code to understand the current behavior before extending a workflow.
 
 ## License
 

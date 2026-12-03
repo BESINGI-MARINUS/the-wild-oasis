@@ -43,11 +43,11 @@ function FormRow({
 }: {
   label?: React.ReactNode;
   error?: React.ReactNode;
-  children: React.ReactElement;
+  children: React.ReactNode;
 }) {
   return (
     <StyledFormRow>
-      {label && <Label htmlFor={children.props.id}>{label}</Label>}
+      {label && <Label htmlFor={children?.props.id}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>

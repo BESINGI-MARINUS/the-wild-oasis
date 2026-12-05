@@ -1,7 +1,10 @@
 import { createContext, useContext, useEffect } from "react";
 import { useLocalStorageState } from "../hooks/useLocalStorageState";
 
-const DarkModeContext = createContext(null);
+const DarkModeContext = createContext<{
+  isDarkMode: boolean;
+  toggleDarkMode: () => void;
+}>({ isDarkMode: false, toggleDarkMode: () => {} });
 
 function DarkModeProvider({ children }: { children: React.ReactNode }) {
   const [isDarkMode, setIsDarkMode] = useLocalStorageState(false, "isDarkMode");
@@ -9,7 +12,7 @@ function DarkModeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isDarkMode) {
       document.documentElement.classList.add("dark-mode");
-      document.documentElement.classList.remove("light0-mode");
+      document.documentElement.classList.remove("light-mode");
     } else {
       document.documentElement.classList.add("light-mode");
       document.documentElement.classList.remove("dark-mode");

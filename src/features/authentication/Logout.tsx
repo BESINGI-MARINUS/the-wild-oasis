@@ -1,4 +1,4 @@
-import { ArrowRightEndOnRectangleIcon } from "@heroicons/react/16/solid";
+import { ArrowRightEndOnRectangleIcon } from "@heroicons/react/24/outline";
 import ButtonIcon from "../../ui/ButtonIcon";
 import { useLogout } from "./useLogout";
 

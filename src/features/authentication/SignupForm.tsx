@@ -95,7 +95,7 @@ function SignupForm() {
           variation="secondary"
           size="medium"
           type="reset"
-          onClick={reset}
+          onClick={() => reset()}
         >
           Cancel
         </Button>

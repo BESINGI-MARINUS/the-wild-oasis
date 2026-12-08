@@ -10,6 +10,13 @@ import {
   type PieSectorShapeProps,
 } from "recharts";
 import { useDarkMode } from "../../contexts/DarkModeContext";
+import type { BookingType } from "../../utils/types";
+
+type DurationDatum = {
+  duration: string;
+  value: number;
+  fill: string;
+};
 
 const ChartBox = styled.div`
   /* Box */
@@ -29,7 +36,7 @@ const ChartBox = styled.div`
   }
 `;
 
-const startDataLight = [
+const startDataLight: DurationDatum[] = [
   {
     duration: "1 night",
     value: 0,
@@ -72,7 +79,7 @@ const startDataLight = [
   },
 ];
 
-const startDataDark = [
+const startDataDark: DurationDatum[] = [
   {
     duration: "1 night",
     value: 0,
@@ -119,33 +126,45 @@ function renderSector({ payload, ...props }: PieSectorShapeProps) {
   return <Sector {...props} fill={payload.fill} stroke={payload.fill} />;
 }
 
-function prepareData(startData, stays) {
-  // A bit ugly code, but sometimes this is what it takes when working with real data 😅
+function prepareData(
+  startData: DurationDatum[],
+  stays: Pick<BookingType, "numNights">[],
+): DurationDatum[] {
+  const data = startData.map((item) => ({ ...item }));
 
-  function incArrayValue(arr, field) {
-    return arr.map((obj) =>
-      obj.duration === field ? { ...obj, value: obj.value + 1 } : obj,
-    );
+  for (const stay of stays) {
+    const nights = stay.numNights;
+    const duration =
+      nights === 1
+        ? "1 night"
+        : nights === 2
+          ? "2 nights"
+          : nights === 3
+            ? "3 nights"
+            : nights >= 4 && nights <= 5
+              ? "4-5 nights"
+              : nights >= 6 && nights <= 7
+                ? "6-7 nights"
+                : nights >= 8 && nights <= 14
+                  ? "8-14 nights"
+                  : nights >= 15 && nights <= 21
+                    ? "15-21 nights"
+                    : nights > 21
+                      ? "21+ nights"
+                      : null;
+
+    const item = data.find((entry) => entry.duration === duration);
+    if (item) item.value += 1;
   }
 
-  const data = stays
-    .reduce((arr, cur) => {
-      const num = cur.numNights;
-      if (num === 1) return incArrayValue(arr, "1 night");
-      if (num === 2) return incArrayValue(arr, "2 nights");
-      if (num === 3) return incArrayValue(arr, "3 nights");
-      if ([4, 5].includes(num)) return incArrayValue(arr, "4-5 nights");
-      if ([6, 7].includes(num)) return incArrayValue(arr, "6-7 nights");
-      if (num >= 8 && num <= 14) return incArrayValue(arr, "8-14 nights");
-      if (num >= 15 && num <= 21) return incArrayValue(arr, "15-21 nights");
-      if (num >= 21) return incArrayValue(arr, "21+ nights");
-      return arr;
-    }, startData)
-    .filter((obj) => obj.value > 0);
-
-  return data;
+  return data.filter((item) => item.value > 0);
 }
-function DurationChart({ confirmedStay }) {
+
+function DurationChart({
+  confirmedStay,
+}: {
+  confirmedStay: Pick<BookingType, "numNights">[];
+}) {
   const { isDarkMode } = useDarkMode();
   const startData = isDarkMode ? startDataDark : startDataLight;
   const data = prepareData(startData, confirmedStay);

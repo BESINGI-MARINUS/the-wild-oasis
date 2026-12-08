@@ -4,6 +4,7 @@ import { Flag } from "../../ui/Flag";
 import Button from "../../ui/Button";
 import { Link } from "react-router-dom";
 import CheckoutButton from "./CheckoutButton";
+import type { BookingStatus, GuestType } from "../../utils/types";
 
 const StyledTodayItem = styled.li`
   display: grid;
@@ -23,7 +24,14 @@ const StyledTodayItem = styled.li`
 const Guest = styled.div`
   font-weight: 500;
 `;
-function TodayItem({ activity }) {
+type TodayActivityType = {
+  id: string;
+  status: BookingStatus;
+  guests: Pick<GuestType, "countryFlag" | "country" | "fullName">;
+  numNights: number;
+};
+
+function TodayItem({ activity }: { activity: TodayActivityType }) {
   const { id, status, guests, numNights } = activity;
 
   return (

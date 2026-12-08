@@ -5,7 +5,7 @@ export type CabinType = {
   regularPrize: number;
   discount: number;
   description: string;
-  image: FileList | string | { name: string };
+  image: File | string;
   created_at?: string;
 };
 
@@ -52,3 +52,9 @@ export interface BookingType {
   guests: GuestType;
   cabins: CabinType;
 }
+
+export type DashboardBooking = {
+  created_at: string;
+  totalPrice: number;
+  extrasPrice: number;
+};

@@ -10,15 +10,12 @@ import { useUser } from "./useUser";
 import { useUpdateUser } from "./useUpdateUser";
 
 function UpdateUserDataForm() {
-  const {
-    user: {
-      email,
-      user_metadata: { fullName: currentFullName },
-    },
-  } = useUser();
+  const { user } = useUser();
+  const email = user?.email ?? "";
+  const currentFullName = user?.user_metadata?.fullName ?? "";
 
   const [fullName, setFullName] = useState(currentFullName);
-  const [avatar, setAvatar] = useState(null);
+  const [avatar, setAvatar] = useState<File | null>(null);
   const { updateUser, isUpdating } = useUpdateUser();
 
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -39,6 +36,8 @@ function UpdateUserDataForm() {
     setAvatar(null);
   }
 
+  if (!user) return null;
+
   return (
     <Form onSubmit={handleSubmit}>
       <FormRow label="Email address">
@@ -57,7 +56,7 @@ function UpdateUserDataForm() {
         <FileInput
           id="avatar"
           accept="image/*"
-          onChange={(e) => setAvatar(e.target.files[0])}
+          onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
           disabled={isUpdating}
         />
       </FormRow>

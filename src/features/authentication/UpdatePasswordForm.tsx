@@ -6,14 +6,20 @@ import Input from "../../ui/Input";
 
 import { useUpdateUser } from "./useUpdateUser";
 
+type PasswordFormValues = {
+  password: string;
+  passwordConfirm: string;
+};
+
 function UpdatePasswordForm() {
-  const { register, handleSubmit, formState, getValues, reset } = useForm();
+  const { register, handleSubmit, formState, getValues, reset } =
+    useForm<PasswordFormValues>();
   const { errors } = formState;
 
   const { updateUser, isUpdating } = useUpdateUser();
 
   function onSubmit({ password }: { password: string }) {
-    updateUser({ password }, { onSuccess: reset });
+    updateUser({ password }, { onSuccess: () => reset() });
   }
 
   return (
@@ -52,7 +58,7 @@ function UpdatePasswordForm() {
       </FormRow>
       <FormRow>
         <Button
-          onClick={reset}
+          onClick={() => reset()}
           type="reset"
           variation="secondary"
           size="medium"

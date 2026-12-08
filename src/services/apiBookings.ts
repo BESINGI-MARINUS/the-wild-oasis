@@ -1,5 +1,6 @@
 import { RESULTS_PER_PAGE } from "../utils/constants";
 import { getToday } from "../utils/helpers";
+import type { DashboardBooking } from "../utils/types";
 import supabase from "./supabase";
 
 export type SortByType = { field: string; order: "asc" | "desc" };
@@ -58,7 +59,9 @@ export async function getBooking(id: string) {
 }
 
 // Returns all BOOKINGS that are were created after the given date. Useful to get bookings created in the last 30 days, for example.
-export async function getBookingsAfterDate(date: string) {
+export async function getBookingsAfterDate(
+  date: string,
+): Promise<DashboardBooking[]> {
   const { data, error } = await supabase
     .from("bookings")
     .select("created_at, totalPrice, extrasPrice")

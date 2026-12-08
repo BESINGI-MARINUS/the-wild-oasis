@@ -48,7 +48,7 @@ function TodayActivities() {
       </Row>
       {isLoading ? (
         <Spinner />
-      ) : todayActivities?.length > 0 ? (
+      ) : (todayActivities?.length ?? 0) > 0 ? (
         <TodayList>
           {todayActivities?.map((activity) => (
             <TodayItem activity={activity} key={activity.id} />

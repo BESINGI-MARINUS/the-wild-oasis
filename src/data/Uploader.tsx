@@ -53,9 +53,14 @@ async function createBookings() {
     .order("id");
   const allCabinIds = cabinsIds?.map((cabin) => cabin.id);
 
-  const finalBookings = bookings.map((booking) => {
+  const finalBookings = bookings.map((booking, index) => {
     // Here relying on the order of cabins, as they don't have and ID yet
     const cabin = cabins.at(booking.cabinId - 1);
+    if (!cabin)
+      throw new Error(
+        `Cabin not found for sample booking ${index + 1}`,
+      );
+
     const numNights = subtractDates(booking.endDate, booking.startDate);
     const cabinPrice = numNights * (cabin.regularPrize - cabin.discount);
     const extrasPrice = booking.hasBreakfast

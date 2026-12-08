@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { isValidElement, type ReactNode } from "react";
 
 const StyledFormRow = styled.div`
   display: grid;
@@ -41,13 +42,17 @@ function FormRow({
   error,
   children,
 }: {
-  label?: React.ReactNode;
-  error?: React.ReactNode;
-  children: React.ReactNode;
+  label?: ReactNode;
+  error?: ReactNode;
+  children: ReactNode;
 }) {
+  const childId = isValidElement<{ id?: string }>(children)
+    ? children.props.id
+    : undefined;
+
   return (
     <StyledFormRow>
-      {label && <Label htmlFor={children?.props.id}>{label}</Label>}
+      {label && <Label htmlFor={childId}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}
     </StyledFormRow>

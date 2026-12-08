@@ -5,7 +5,7 @@ import {
   ChartBarIcon,
 } from "@heroicons/react/24/outline";
 import Stat from "./Stat";
-import type { BookingType } from "../../utils/types";
+import type { BookingType, DashboardBooking } from "../../utils/types";
 import { formatCurrency } from "../../utils/helpers";
 
 function Stats({
@@ -14,8 +14,8 @@ function Stats({
   numDays,
   cabinCount,
 }: {
-  bookings: Partial<BookingType[]>;
-  confirmedStays: BookingType[];
+  bookings: DashboardBooking[];
+  confirmedStays: Pick<BookingType, "numNights">[];
   numDays: number;
   cabinCount: number;
 }) {

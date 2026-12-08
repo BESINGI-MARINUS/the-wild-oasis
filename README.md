@@ -10,11 +10,14 @@ The app uses a feature-oriented structure. Route-level pages compose feature com
 
 ### Operations
 
-- Browse bookings, filter and sort the list, and view booking details
-- Check guests in and out
+- View dashboard booking, sales, check-in, and occupancy metrics; filter the dashboard by the last 7, 30, or 90 days
+- Review today's check-in and check-out activity, a sales chart that separates total and extras sales, and a stay-duration chart
+- Browse bookings, filter by status, sort by date or amount, and view booking details
+- Check guests in and out from booking workflows
 - Create, edit, duplicate, and delete cabins, including uploading cabin images
-- View dashboard activity and update hotel settings
-- Use account and user-related screens
+- Update hotel settings
+- Switch between light and dark themes; the selected theme is saved locally
+- Load bundled sample data for development and testing using the sidebar uploader
 
 The app uses TanStack Query for fetching, caching, and mutation flows, and toast notifications for operation feedback.
 
@@ -22,6 +25,9 @@ The app uses TanStack Query for fetching, caching, and mutation flows, and toast
 
 - Sign in with an email and password using Supabase Auth
 - Load the current Supabase user to determine whether a session is authenticated
+- Create user accounts from the Users screen
+- Update the signed-in user's name, avatar, and password from Account settings
+- Sign out of the current session
 - Protect the application routes: unauthenticated visitors are redirected to `/login`, and a loading indicator is shown while the user is checked
 
 The route guard currently checks whether a user is authenticated; it does not implement role-based permissions. Client-side route protection is not a substitute for backend authorization. Configure Supabase Row Level Security (RLS) policies to control access to database rows and storage objects.
@@ -87,6 +93,8 @@ The service modules access these Supabase resources:
 - `cabins`, `bookings`, `guests`, and `settings` tables
 - `cabin-images` storage bucket for cabin photos
 - Supabase Auth for sign-in and current-user lookup
+
+The sidebar's sample-data uploader replaces existing cabins, guests, and bookings with bundled sample records. Its bookings-only action replaces the bookings data. Use these controls only with a development or test project, not production data.
 
 ## Setup Instructions
 

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import type { FallbackProps } from "react-error-boundary";
 import Heading from "./Heading";
 import Button from "./Button";
 
@@ -31,12 +32,7 @@ const Box = styled.div`
     color: var(--color-grey-500);
   }
 `;
-function ErrorFallback({
-  resetErrorBoundary,
-}: {
-  error: Error;
-  resetErrorBoundary: () => void;
-}) {
+function ErrorFallback({ resetErrorBoundary }: FallbackProps) {
   return (
     <StyledErrorFallback>
       <Box>

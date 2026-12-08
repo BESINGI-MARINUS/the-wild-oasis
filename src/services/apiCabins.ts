@@ -19,43 +19,33 @@ export async function createEditCabin({
   cabin: CabinType;
   id?: string;
 }) {
-  const hasImagePath =
-    typeof cabin.image === "string" && cabin.image.includes("supabase");
-
-  let imagename: string | undefined;
-
-  if (!hasImagePath)
-    imagename = `${Math.random()}-${cabin.image.name.replaceAll("/", "")}`;
-
-  const imageUrl = hasImagePath
-    ? cabin.image
-    : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/cabin-images/${imagename}`;
+  const imageFile = typeof cabin.image === "string" ? null : cabin.image;
+  const imageName = imageFile
+    ? `${Math.random()}-${imageFile.name.replaceAll("/", "")}`
+    : undefined;
+  const imageUrl =
+    typeof cabin.image === "string"
+      ? cabin.image
+      : `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/cabin-images/${imageName}`;
 
   // 1. Create/Edit Cabin
-  let query = supabase.from("cabins");
-
-  // A. Create
-  if ((!hasImagePath && !id) || (hasImagePath && !id))
-    query = query.insert([{ ...cabin, image: imageUrl }]);
-
-  // B. Update
-  if ((hasImagePath && id) || (!hasImagePath && id))
-    query = query.update({ ...cabin, image: imageUrl }).eq("id", id);
-
-  const { data, error } = await query.select();
+  const cabinData = { ...cabin, image: imageUrl };
+  const { data, error } = id
+    ? await supabase.from("cabins").update(cabinData).eq("id", id).select()
+    : await supabase.from("cabins").insert([cabinData]).select();
 
   if (error) throw new Error(`Error ${id ? "updating" : "creating"} cabin`);
 
   // 2. Upload image to supabase storage
-  if (!hasImagePath) {
+  if (imageFile && imageName) {
     const { error: StorageError } = await supabase.storage
       .from("cabin-images")
-      .upload(imagename as string, cabin.image);
+      .upload(imageName, imageFile);
 
     // 3. Delete the cabin if the image upload fails
     if (StorageError) {
       console.log(StorageError);
-      await supabase.from("cabins").delete().eq("id", data[0].id);
+      if (!id) await supabase.from("cabins").delete().eq("id", data[0].id);
       throw new Error("Error uploading image so cabin was not created");
     }
   }

@@ -12,6 +12,7 @@ export function useCheckout() {
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} successfully ckecked out ✅`);
       queryClient.invalidateQueries({ queryKey: ["bookings"] });
+      queryClient.invalidateQueries({ queryKey: ["today-activities"] });
     },
     onError: () => toast.error("There was an error while checking out"),
   });

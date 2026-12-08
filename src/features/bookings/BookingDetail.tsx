@@ -14,6 +14,7 @@ import { useBooking } from "./useBooking";
 import Spinner from "../../ui/Spinner";
 import { useNavigate } from "react-router-dom";
 import { useCheckout } from "../check-in-out/useCheckout";
+import Empty from "../../ui/Empty";
 
 const HeadingGroup = styled.div`
   display: flex;
@@ -29,6 +30,7 @@ function BookingDetail() {
   const nagivate = useNavigate();
 
   if (isLoading) return <Spinner />;
+  if (!booking) return <Empty resourceName="Booking" />;
   const status: BookingStatus = booking.status || "checked-in";
 
   const statusToTagName: Record<BookingStatus, TagType> = {
